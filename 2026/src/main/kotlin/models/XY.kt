@@ -1,10 +1,16 @@
 package models
 
+import kotlin.math.abs
+
 data class XY(
   val x: Int,
   val y: Int,
 ) : Comparable<XY> {
   override fun compareTo(other: XY) = compareValuesBy(this, other, { it.x }, { it.y })
+
+  fun manhattanDistance(other: XY): Int {
+    return abs(this.x - other.x) + abs(this.y - other.y)
+  }
 }
 
 fun Array<CharArray>.getXY(xy: XY): Char? {
