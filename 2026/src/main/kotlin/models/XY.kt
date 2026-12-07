@@ -8,6 +8,14 @@ data class XY(
 ) : Comparable<XY> {
   override fun compareTo(other: XY) = compareValuesBy(this, other, { it.x }, { it.y })
 
+  operator fun plus(other: XY): XY {
+    return XY(x + other.x, y + other.y)
+  }
+
+  operator fun minus(other: XY): XY {
+    return XY(x - other.x, y - other.y)
+  }
+
   fun manhattanDistance(other: XY): Int {
     return abs(this.x - other.x) + abs(this.y - other.y)
   }
