@@ -16,6 +16,10 @@ data class XY(
     return XY(x - other.x, y - other.y)
   }
 
+  fun adjacent(): List<XY> {
+    return listOf(copy(x = x - 1), copy(x = x + 1), copy(y = y - 1), copy(y = y + 1))
+  }
+
   fun manhattanDistance(other: XY): Int {
     return abs(this.x - other.x) + abs(this.y - other.y)
   }
